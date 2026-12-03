@@ -5,7 +5,7 @@ public class sunCollect {
 
     // Private constructor
     private sunCollect(){
-        value = 0;
+        value = 1; //start with 1 to plant a sunflower
     }
 
     // public static getInstance method
@@ -18,6 +18,12 @@ public class sunCollect {
 
     public void addSun(int newValue){
         this.value = this.value + newValue;
+    }
+
+    public void subtractSun(int newValue){
+        if (this.value > 0) {
+            this.value = this.value - newValue;
+        }
     }
 
     public int getSunCollected(){

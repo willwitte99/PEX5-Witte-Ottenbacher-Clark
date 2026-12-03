@@ -10,6 +10,7 @@ abstract class PlantButton {
 
   protected int xPos;
   protected int yPos;
+  protected int sunHave;
   protected int sunRequired;
   protected int timeHave;     // TODO: constructors change
   protected int timeRequired; // TODO: constructors change
@@ -19,19 +20,21 @@ abstract class PlantButton {
   protected BufferedImage image;
   protected PlantButtonController pbController;
 
-  public PlantButton(int xPos, int yPos, int sunRequired) {
-    this(xPos, yPos, sunRequired, 0);
+  public PlantButton(int xPos, int yPos, int sunRequired, int timeHave) {
+    this(xPos, yPos, sunRequired, 100, timeHave);
   }
 
-  public PlantButton(int xPos, int yPos, int timeRequired, int timeHave) {
-    this(xPos, yPos, timeRequired, timeHave, BUTTON_WIDTH, BUTTON_HEIGHT);
+  public PlantButton(int xPos, int yPos, int sunRequired, int timeRequired, int timeHave) {
+    this(xPos, yPos, sunRequired, timeRequired, timeHave, BUTTON_WIDTH, BUTTON_HEIGHT);
   }
 
-  public PlantButton(int xPos, int yPos, int timeRequired, int timeHave, int bWidth, int bHeight) {
+  public PlantButton(int xPos, int yPos, int sunRequired, int timeRequired, int timeHave, int bWidth, int bHeight) {
     this.xPos = xPos;
     this.yPos = yPos;
     this.timeRequired = timeRequired;
     this.timeHave = timeHave;
+    this.sunRequired = sunRequired;
+    this.sunHave = sunCollect.getInstanceOfSunCollected().getSunCollected();
     buttonWidth = bWidth;
     buttonHeight = bHeight;
     selected = false;
@@ -41,6 +44,7 @@ abstract class PlantButton {
     if (timeHave < timeRequired) {
       timeHave++;
     }
+    sunHave = sunCollect.getInstanceOfSunCollected().getSunCollected();
   }
 
   public void setPlantButtonController(PlantButtonController pbc){
@@ -56,14 +60,20 @@ abstract class PlantButton {
     return timeHave == timeRequired;
   }
 
+  protected boolean affordSun() {
+    return sunHave == sunRequired;
+  }
+
   abstract protected void checkMouseClick();
 
   public void didNotPlant() {
     selected = false;
   }
 
-  public void planted() {
+  public void planted(int cost) {
     timeHave = 0;
+    sunCollect.getInstanceOfSunCollected().subtractSun(cost);
+    sunHave = sunCollect.getInstanceOfSunCollected().getSunCollected();
     selected = false;
   }
 
