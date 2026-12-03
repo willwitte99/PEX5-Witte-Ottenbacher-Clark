@@ -4,6 +4,12 @@ Fall 2026
 Name: Caleb Clark
 Documentation Statement: None
 
+Name: Tobias Ottenbacher
+Documentation Statement: None
+
+Name: William Witte
+Documentation Statement: None
+
 Major Changes from Part A:
 
 Rather than implementing a solution to the zombie stopping to eat a plant,
