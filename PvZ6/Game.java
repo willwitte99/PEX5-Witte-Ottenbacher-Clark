@@ -125,16 +125,17 @@ class Game{
      if (zombie != null){
        zombie.draw();
      }
-
+     if (zombie2 != null){
+       zombie2.draw();
+     }
    
      // check to see if zombie made it to left edge of lawn
      checkForGameOver(zombie);
+     checkForGameOver(zombie2);
      if (gameOver) {
         drawGameOver();
         PvZ6.noLoop();   // stop the game loop - nothing moves after this
         return;
-     if (zombie2 != null){
-       zombie2.draw();
      }
 
      // Goes through each pea present, if it hits zombie, then decrement health by 10
@@ -159,7 +160,7 @@ class Game{
             }
          }
       }
-     }
+   }
   }
   public void update(){
   }
