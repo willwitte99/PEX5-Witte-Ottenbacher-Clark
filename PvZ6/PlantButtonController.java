@@ -49,7 +49,12 @@ class PlantButtonController {
     Plant plantToPlantTemp = plantToPlant;
     plantToPlant = null;
     if(buttonPlanting != null){
-      buttonPlanting.planted();
+      if (plantToPlantTemp.isPeashooter()) {
+        buttonPlanting.planted(2);
+      }
+      if (plantToPlantTemp.isSunflower()) {
+        buttonPlanting.planted(1);
+      }
     }
     buttonPlanting = null;
     return plantToPlantTemp;

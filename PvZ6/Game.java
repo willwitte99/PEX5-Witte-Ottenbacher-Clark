@@ -36,8 +36,8 @@ class Game{
   }
   
   private void initialize(){
-     sunFlowerButton = new SunflowerButton(30, 10, 300, 300);
-     peaShooterButton = new PeashooterButton(30, 60, 500, 0);
+     sunFlowerButton = new SunflowerButton(30, 10, 1);   //Changed the constructors to use sun
+     peaShooterButton = new PeashooterButton(30, 60, 2);
      plantButtonController = PlantButtonController.getInstance();
      plantButtonController.registerButtonOne(sunFlowerButton);
      plantButtonController.registerButtonOne(peaShooterButton);

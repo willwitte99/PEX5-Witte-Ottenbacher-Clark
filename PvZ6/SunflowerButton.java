@@ -5,26 +5,26 @@
 class SunflowerButton extends PlantButton {
 
   public SunflowerButton(int xPos, int yPos, int sunRequired) {
-    super(xPos, yPos, sunRequired, 0);
+    super(xPos, yPos, sunRequired, 100);
             image = PvZ6.loadImage("Sunflower2009HD.png");
 
   }
 
-  public SunflowerButton(int xPos, int yPos, int timeRequired, int timeHave) {
-    super(xPos, yPos, timeRequired, timeHave, BUTTON_WIDTH, BUTTON_HEIGHT);
+  public SunflowerButton(int xPos, int yPos, int sunRequired, int timeRequired, int timeHave) {
+    super(xPos, yPos, sunRequired, timeRequired, timeHave, BUTTON_WIDTH, BUTTON_HEIGHT);
             image = PvZ6.loadImage("Sunflower2009HD.png");
 
   }
 
-  public SunflowerButton(int xPos, int yPos, int timeRequired, int timeHave, int bWidth, int bHeight) {
-   super(xPos, yPos, timeRequired, timeHave, bWidth, bHeight);
+  public SunflowerButton(int xPos, int yPos, int sunRequired, int timeRequired, int timeHave, int bWidth, int bHeight) {
+   super(xPos, yPos, sunRequired, timeRequired, timeHave, bWidth, bHeight);
            image = PvZ6.loadImage("Sunflower2009HD.png");
 
   }
 
   protected void checkMouseClick() {
     if (checkClickBounds()) {
-      if (timerReady()) {
+      if (timerReady() && affordSun()) {
         selected = !selected;
         if (selected) {
           pbController.readyToPlant(new Sunflower(), this);
