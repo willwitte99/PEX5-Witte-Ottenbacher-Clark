@@ -14,6 +14,7 @@ class Game{
   private PlantButton sunFlowerButton;
   private PlantButton peaShooterButton;
   private PlantButtonController plantButtonController;
+  private boolean gameOver = false;
 
   public Game theGame(){
     return theGame;
@@ -54,7 +55,40 @@ class Game{
      this.getOManager().notifyObservers();
   }
 
+  // game over state
+
+  public boolean isGameOver(){
+    return gameOver;
+  }
+
+  /** ends the game if this zombie has reached the left edge of the lawn.
+    * takes a Zombie as a parameter so it still works if the game ends
+    * up with more than one zombie (waves) - just call it for each zombie.
+    */
+  private void checkForGameOver(Zombie z){
+    if (z != null && z.xPos <= PvZ6.LAWN_LEFT_EDGE) {
+      gameOver = true;
+    }
+  }
+
+  /** the end screen. drawn instead of the lawn once the game is over */
+  private void drawGameOver(){
+    PvZ6.background(0, 0, 0);
+    PvZ6.fill(200, 0, 0);
+    PvZ6.textFont(PvZ6.createFont("Georgia", 56));
+    PvZ6.text("GAME OVER", 120, PvZ6.height/2 - 30);
+    PvZ6.fill(255);
+    PvZ6.textFont(PvZ6.font);
+    PvZ6.text("The zombie reached your house!", 100, PvZ6.height/2 + 30);
+  }
+
   public void draw(){
+        // once the game is over, only the end screen is drawn
+     if (gameOver) {
+        drawGameOver();
+        return;
+     }
+
      PvZ6.background(0, 150, 0);   // middle green
      PvZ6.fill(50);                //dark gray
      PvZ6.rect(0, 0, PvZ6.LAWN_LEFT_EDGE, PvZ6.height); // place for plant buttons
@@ -78,6 +112,15 @@ class Game{
        zombie.draw();
      }
 
+   
+     // check to see if zombie made it to left edge of lawn
+     checkForGameOver(zombie);
+     if (gameOver) {
+        drawGameOver();
+        PvZ6.noLoop();   // stop the game loop - nothing moves after this
+        return;
+     }
+
      // Goes through each pea present, if it hits zombie, then decrement health by 10
      // When health reaches zero, call die() on zombie which sets it to null
      // Notify pea that zombie is now null in the game
@@ -97,6 +140,11 @@ class Game{
   }
 
   public void mouseClicked() {
+   // gameover check
+   if (gameOver) {
+    return;
+   }
+
   sunFlowerButton.checkMouseClick();
   peaShooterButton.checkMouseClick();
   for (LawnSquare ls : lawn) {

@@ -126,6 +126,11 @@ public class PvZ6 extends JPanel {
   }
 
   private static void keyPressed() {
+    //game over check
+        if (game.isGameOver()) {
+      return;
+    }
+
     if (key == ' ') {
       noLoop();
     } else {
