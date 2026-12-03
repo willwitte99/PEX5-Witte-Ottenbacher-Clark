@@ -40,6 +40,7 @@ class Sunflower extends Plant {
   }
   public void collectSun() {
     if (sun != null) {
+      sunCollect.getInstanceOfSunCollected().addSun(1);
       sun = null;
     }
   }

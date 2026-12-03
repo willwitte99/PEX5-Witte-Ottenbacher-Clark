@@ -45,8 +45,7 @@ public class PvZ6 extends JPanel {
 
   static Game game;
 
-  //TODO: do something about this global variable
-  static int sunCollected = 0;
+  // Added the sun collected as a singleton class rather than a global variable
 
   // these used to be provided implicitly by Processing/PApplet
   static int width;

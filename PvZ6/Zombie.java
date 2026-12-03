@@ -8,8 +8,9 @@ import java.awt.image.BufferedImage;
   *
   */
 class Zombie {
-  private int xPos;
-  private int yPos;
+  public int health;
+  public int xPos;
+  public int yPos;
   private int size;
   private BufferedImage image;
   private int speed;
@@ -20,13 +21,14 @@ class Zombie {
   private int moveCounter;
 
   public Zombie(int xPos, int yPos) {
-    this(xPos, yPos, 60);
+    this(xPos, yPos, 60, 30);
   }
 
-  public Zombie(int xPos, int yPos, int size) {
+  public Zombie(int xPos, int yPos, int size, int health) {
     this.xPos = xPos;
     this.yPos = yPos;
     this.size = size;
+    this.health = health;
     speed = PvZ6.ZOMBIE_SPEED;
     moveCounter = speed;
     image = PvZ6.loadImage("ZombieHD.png");
@@ -43,5 +45,13 @@ class Zombie {
       xPos -= 1;
       moveCounter = speed;
     }
+  }
+
+  public void die(){
+    PvZ6.game.zombie = null;
+  }
+
+  public void setHealth(int newHealth){
+    this.health = newHealth;
   }
 }

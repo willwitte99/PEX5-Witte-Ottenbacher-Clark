@@ -5,8 +5,8 @@
 /** the things peashooters make and shoot
   */
 class Pea {
-  private int xPos;
-  private int yPos;
+  public int xPos;
+  public int yPos;
   private int size;
   private int speed;
 

@@ -4,7 +4,7 @@
 
 /** a plant that shoots peas
   */
-class Peashooter extends Plant {
+class Peashooter extends Plant implements Observer {
 
   // the value of the peaShootCountdown is decremented
   // each time ShootPea is called
@@ -22,6 +22,7 @@ class Peashooter extends Plant {
     this.size = size;
     image = PvZ6.loadImage("plant-peashooter.png");
     peaShootCountdown = PvZ6.PEASHOOTER_COUNTDOWN;
+    Game.getInstance().getOManager().attach((Observer)this);
   }
 
   public void draw(){
@@ -30,7 +31,13 @@ class Peashooter extends Plant {
   }
 
    public void update(){
-     shootPea(); // TODO: should not always shoot peas
+    if (PvZ6.game.zombie != null)
+      shootPea();
+    else {
+      for (Pea p : PvZ6.game.pea){
+        p = null;
+      }
+    }
    }
 
   public void shootPea(){
