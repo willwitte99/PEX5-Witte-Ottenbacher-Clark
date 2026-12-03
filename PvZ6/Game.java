@@ -7,7 +7,9 @@ import java.util.ArrayList;
 class Game{
   private static Game theGame;
   public Zombie zombie;  // there is only one zombie in this game
+  public Zombie zombie2;
   private LawnSquare lawn[];
+  private LawnSquare lawn2[];
   public ArrayList<Pea> pea;
   private ObserverManager oManager = new ObserverManager();
 
@@ -48,9 +50,17 @@ class Game{
         lawn[i] = new LawnSquare(PvZ6.LAWN_SIZE * i + PvZ6.LAWN_LEFT_EDGE, 120);
      }
 
+     lawn2 = new LawnSquare[PvZ6.NUM_COLS];
+     for (int i = 0; i < PvZ6.NUM_COLS; i++) {
+        lawn2[i] = new LawnSquare(PvZ6.LAWN_SIZE * i + PvZ6.LAWN_LEFT_EDGE, 60);
+     }
+
+
+
      pea = new ArrayList<Pea>();
 
      zombie = new Zombie(PvZ6.NUM_COLS*PvZ6.LAWN_SIZE + PvZ6.LAWN_LEFT_EDGE, 180);
+     zombie2 = new Zombie(PvZ6.NUM_COLS*PvZ6.LAWN_SIZE + PvZ6.LAWN_LEFT_EDGE-5, 120);
      //Notify observer peashooter when zombie is created
      this.getOManager().notifyObservers();
   }
@@ -104,6 +114,10 @@ class Game{
         ls.draw();
      }
 
+     for (LawnSquare ls : lawn2) {
+        ls.draw();
+     }
+
      for (Pea p : pea) {
         p.draw();
      }
@@ -119,17 +133,28 @@ class Game{
         drawGameOver();
         PvZ6.noLoop();   // stop the game loop - nothing moves after this
         return;
+     if (zombie2 != null){
+       zombie2.draw();
      }
 
      // Goes through each pea present, if it hits zombie, then decrement health by 10
      // When health reaches zero, call die() on zombie which sets it to null
      // Notify pea that zombie is now null in the game
      for (Pea p : pea){
-      if (zombie != null){
-         if (p.xPos == zombie.xPos && p.yPos == zombie.yPos){
+      if (zombie != null && p != null){
+         if (overlaps(p, zombie)){
             zombie.setHealth(zombie.health - 10);
             if (zombie.health == 0){
-               zombie.die();
+               zombie = null;
+               this.getOManager().notifyObservers();
+            }
+         }
+      }
+      if (zombie2 != null && p != null){
+         if (overlaps(p, zombie2)){
+            zombie2.setHealth(zombie2.health - 10);
+            if (zombie2.health == 0){
+               zombie2 = null;
                this.getOManager().notifyObservers();
             }
          }
@@ -150,6 +175,16 @@ class Game{
   for (LawnSquare ls : lawn) {
     ls.mouseClick();
   }
+  for (LawnSquare ls : lawn2) {
+    ls.mouseClick();
+  }
+}
+
+private boolean overlaps(Pea pea, Zombie zombie) {
+    return pea.xPos < zombie.xPos + 1
+        && pea.xPos + 1 > zombie.xPos
+        && pea.yPos < zombie.yPos + 1
+        && pea.yPos + 1 > zombie.yPos;
 }
 
 }

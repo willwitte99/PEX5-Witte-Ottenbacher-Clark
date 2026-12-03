@@ -48,7 +48,6 @@ class Zombie {
   }
 
   public void die(){
-    PvZ6.game.zombie = null;
   }
 
   public void setHealth(int newHealth){

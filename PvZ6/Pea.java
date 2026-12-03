@@ -31,4 +31,8 @@ class Pea {
   public void update(){
     xPos += speed;
   }
+
+  public int getSize(){
+    return size;
+  }
 }
