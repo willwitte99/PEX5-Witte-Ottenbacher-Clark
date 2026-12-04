@@ -21,7 +21,7 @@ class Zombie {
   private int moveCounter;
 
   public Zombie(int xPos, int yPos) {
-    this(xPos, yPos, 60, 30);
+    this(xPos, yPos, 50, 30);
   }
 
   public Zombie(int xPos, int yPos, int size, int health) {

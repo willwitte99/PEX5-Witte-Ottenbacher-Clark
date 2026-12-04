@@ -6,8 +6,7 @@ import java.util.ArrayList;
 
 class Game{
   private static Game theGame;
-  public Zombie zombie;  // there is only one zombie in this game
-  public Zombie zombie2;
+  public Zombie zombie[];
   private LawnSquare lawn[];
   private LawnSquare lawn2[];
   public ArrayList<Pea> pea;
@@ -59,10 +58,12 @@ class Game{
 
      pea = new ArrayList<Pea>();
 
-     zombie = new Zombie(PvZ6.NUM_COLS*PvZ6.LAWN_SIZE + PvZ6.LAWN_LEFT_EDGE, 180);
-     zombie2 = new Zombie(PvZ6.NUM_COLS*PvZ6.LAWN_SIZE + PvZ6.LAWN_LEFT_EDGE-5, 120);
-     //Notify observer peashooter when zombie is created
-     this.getOManager().notifyObservers();
+     zombie = new Zombie[2];
+   for (int i = 0; i < 2; i++){
+      zombie[i] = new Zombie(PvZ6.NUM_COLS*PvZ6.LAWN_SIZE + PvZ6.LAWN_LEFT_EDGE-(i*15), 180-(i*60));
+       //Notify observer peashooter when zombie is created
+      this.getOManager().notifyObservers();
+   }
   }
 
   // game over state
@@ -122,16 +123,17 @@ class Game{
         p.draw();
      }
 
-     if (zombie != null){
-       zombie.draw();
+     for (int i = 0; i < zombie.length; i++){
+      if (zombie[i] != null){
+       zombie[i].draw();
      }
-     if (zombie2 != null){
-       zombie2.draw();
-     }
+   }
    
      // check to see if zombie made it to left edge of lawn
-     checkForGameOver(zombie);
-     checkForGameOver(zombie2);
+     for (int i = 0; i < zombie.length; i++){
+      checkForGameOver(zombie[i]);
+     }
+
      if (gameOver) {
         drawGameOver();
         PvZ6.noLoop();   // stop the game loop - nothing moves after this
@@ -142,24 +144,17 @@ class Game{
      // When health reaches zero, call die() on zombie which sets it to null
      // Notify pea that zombie is now null in the game
      for (Pea p : pea){
-      if (zombie != null && p != null){
-         if (overlaps(p, zombie)){
-            zombie.setHealth(zombie.health - 10);
-            if (zombie.health == 0){
-               zombie = null;
-               this.getOManager().notifyObservers();
+      for (int i = 0; i < 2; i++){
+         if (zombie[i] != null && p != null){
+         if (overlaps(p, zombie[i])){
+            zombie[i].setHealth(zombie[i].health - 10);
+            if (zombie[i].health == 0){
+              this.getOManager().notifyObservers();
             }
          }
       }
-      if (zombie2 != null && p != null){
-         if (overlaps(p, zombie2)){
-            zombie2.setHealth(zombie2.health - 10);
-            if (zombie2.health == 0){
-               zombie2 = null;
-               this.getOManager().notifyObservers();
-            }
-         }
       }
+   
    }
   }
   public void update(){

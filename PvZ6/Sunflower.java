@@ -33,7 +33,7 @@ class Sunflower extends Plant {
     if (sun == null) {
       sunCounter++;
     }
-    if (sunCounter == PvZ6.SUN_TIME_DELAY) {
+    if (sunCounter == 1) {
       sun = new Sun(xPos, yPos-size/2);
       sunCounter = 0;
     }

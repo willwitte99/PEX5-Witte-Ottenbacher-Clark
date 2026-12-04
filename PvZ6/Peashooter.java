@@ -31,12 +31,28 @@ class Peashooter extends Plant implements Observer {
   }
 
    public void update(){
-    if (PvZ6.game.zombie != null)
-      shootPea();
-    else {
-      for (Pea p : PvZ6.game.pea){
-        p = null;
-      }
+    // if (z != null && this.yPos == z.yPos){
+    //   shootPea();
+    // }
+    // if (z == null && this.yPos == z.yPos){
+    //   for (Pea p : PvZ6.game.pea){
+    //     p = null;
+    //   }
+    // }
+    for (int i = 0; i < PvZ6.game.zombie.length; i++){
+      if (PvZ6.game.zombie[i] != null){
+        if (PvZ6.game.zombie[i].health == 0){
+          for (Pea p : PvZ6.game.pea){
+            if (this.yPos == PvZ6.game.zombie[i].yPos){
+              p = null;
+            }
+          }
+          PvZ6.game.zombie[i] = null;
+        }
+        else if (this.yPos == PvZ6.game.zombie[i].yPos && PvZ6.game.zombie[i] != null){
+          shootPea();
+        }
+    }
     }
    }
 
